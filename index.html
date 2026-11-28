@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ashly Youbi — Étudiante en Génie Informatique</title>
+<meta name="description" content="Portfolio d'Ashly Youbi, étudiante en Génie Informatique à l'IUT de Douala et stagiaire développeuse.">
+<meta name="color-scheme" content="dark">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Aller au contenu</a>
+<div class="glow g1" aria-hidden="true"></div>
+<div class="glow g2" aria-hidden="true"></div>
+
+<header class="top">
+  <a class="brand" href="#accueil"><span class="mark">A</span><span>ASHLY<small>Développeuse web</small></span></a>
+  <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav id="nav" aria-label="Navigation principale">
+    <a href="#accueil">Accueil</a><a href="#projets">Projets</a><a href="#competences">Compétences</a>
+    <a href="#parcours">Parcours</a><a href="#github">GitHub</a>
+    <a class="pill" href="#contact">Me contacter</a>
+  </nav>
+</header>
+
+<main id="main">
+  <section id="accueil" class="hero">
+    <div class="hero-text">
+      <p class="tag">| ÉTUDIANTE EN GÉNIE INFORMATIQUE |</p>
+      <h1>Je crée des sites web <em>simples et utiles.</em></h1>
+      <p class="lead">Étudiante en DUT à l'IUT de Douala, je me forme au développement web et logiciel. J'apprends en construisant de vrais projets, comme le site d'une compagnie d'assurance.</p>
+      <div class="actions">
+        <a class="btn" href="#projets">Voir mes projets →</a>
+        <a class="btn ghost" href="#parcours">À propos de moi</a>
+      </div>
+      <p class="avail"><span class="dot"></span> Disponible pour des projets et stages</p>
+    </div>
+    <div class="hero-photo">
+      <div class="ring"><img src="assets/photo.jpg" alt="Portrait d'Ashly Youbi en tailleur" width="400" height="500"></div>
+      <div class="glass float-a"><small>FORMATION</small><strong>DUT 2</strong><span>IUT de Douala</span></div>
+      <div class="glass float-b"><small>FOCUS</small><ul><li>Web (HTML, CSS, JS)</li><li>Python</li><li>Bases de données</li></ul></div>
+    </div>
+  </section>
+
+  <section id="projets">
+    <div class="head"><h2>Mes <em>projets</em></h2><a href="https://github.com/Yashly-coder" target="_blank" rel="noopener">Tout voir sur GitHub →</a></div>
+    <div class="grid3" id="projects"></div>
+  </section>
+
+  <section id="competences">
+    <div class="panel">
+      <div>
+        <p class="tag">COMPÉTENCES</p>
+        <h2>Ce que je sais faire, <em>et ce que j'apprends.</em></h2>
+        <div class="filters" role="group" aria-label="Filtrer">
+          <button class="chip on" data-f="all">Toutes</button>
+          <button class="chip" data-f="acquis">Acquises</button>
+          <button class="chip" data-f="cours">En apprentissage</button>
+        </div>
+      </div>
+      <ul class="skills" id="skills"></ul>
+    </div>
+  </section>
+
+  <section id="process">
+    <p class="tag">MA MÉTHODE</p>
+    <h2>Une démarche <em>étape par étape.</em></h2>
+    <ol class="steps" id="steps"></ol>
+  </section>
+
+  <section id="parcours">
+    <p class="tag">PARCOURS</p>
+    <h2>Formation et <em>profil.</em></h2>
+    <div class="grid3">
+      <article class="glass-card"><h3>IUT de Douala</h3><p class="muted">DUT Génie Informatique · 2025 – aujourd'hui</p><p>Programmation, bases de données, réseaux, systèmes d'information et développement logiciel.</p></article>
+      <article class="glass-card"><h3>Stage BlumDesk SARL</h3><p class="muted">Stage 100 % à distance · Nov. 2026 – Jan. 2027</p><p>Remise à niveau en HTML/CSS/JS, Angular, Python (FastAPI) et Java (Spring Boot), puis projet en équipe.</p></article>
+      <article class="glass-card"><h3>Intérêts</h3><p class="muted">Ce qui me motive</p><p>Développement logiciel, intelligence artificielle, cybersécurité et culture numérique. Langues : français et anglais, courants.</p></article>
+    </div>
+  </section>
+
+  <section id="github">
+    <div class="head"><h2>Mes dépôts <em>GitHub</em></h2><span class="muted" id="repoCount"></span></div>
+    <p class="muted" id="repoStatus">Chargement…</p>
+    <div class="grid3" id="repos"></div>
+  </section>
+
+  <section id="contact" class="cta">
+    <div class="cta-text">
+      <p class="tag">UN PROJET EN TÊTE ?</p>
+      <h2>Construisons quelque chose <em>ensemble.</em></h2>
+      <ul class="contact-list">
+        <li><a href="mailto:youbiashly@gmail.com">youbiashly@gmail.com</a></li>
+        <li><a href="tel:+237658475345">+237 658 47 53 45</a></li>
+        <li>Douala, Cameroun</li>
+      </ul>
+    </div>
+    <form id="contactForm" novalidate>
+      <label>Votre nom<input type="text" name="nom" autocomplete="name"><small class="err" data-for="nom"></small></label>
+      <label>Votre email<input type="email" name="email" autocomplete="email"><small class="err" data-for="email"></small></label>
+      <label>Votre message<textarea name="message" rows="4"></textarea><small class="err" data-for="message"></small></label>
+      <button class="btn" type="submit">Envoyer le message →</button>
+      <p id="formStatus" role="status"></p>
+    </form>
+  </section>
+</main>
+
+<footer>
+  <p>© <span id="year"></span> Ashly Youbi · Fait en HTML5, CSS3 et JavaScript</p>
+  <p><a href="https://github.com/Yashly-coder" target="_blank" rel="noopener">GitHub</a></p>
+</footer>
+<script src="script.js"></script>
+</body>
+</html>
