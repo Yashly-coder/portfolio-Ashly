@@ -83,6 +83,25 @@
 
   <section id="github">
     <div class="head"><h2>Mes dépôts <em>GitHub</em></h2><span class="muted" id="repoCount"></span></div>
+        <div class="activity">
+      <div class="head"><h3>Mon activité <em>GitHub</em></h3><span class="muted" id="graphTotal"></span></div>
+      <div class="gh-card">
+        <div class="gh-scroll" id="graphWrap" tabindex="0" aria-label="Graphique de contributions GitHub, défilement horizontal">
+          <div class="gh-inner">
+            <div class="gh-corner"></div>
+            <div class="gh-months" id="months" aria-hidden="true"></div>
+            <div class="gh-days" aria-hidden="true"><span style="grid-row:2">Mon</span><span style="grid-row:4">Wed</span><span style="grid-row:6">Fri</span></div>
+            <div class="gh-grid" id="graph" role="img" aria-label="Contributions GitHub sur un an"></div>
+          </div>
+        </div>
+        <div class="gh-foot">
+          <a href="https://docs.github.com/articles/why-are-my-contributions-not-showing-up-on-my-profile" target="_blank" rel="noopener">Learn how we count contributions</a>
+          <div class="gh-legend" aria-hidden="true"><span>Less</span><i class="l0"></i><i class="l1"></i><i class="l2"></i><i class="l3"></i><i class="l4"></i><span>More</span></div>
+        </div>
+        <p class="muted gh-status" id="graphStatus">Chargement du graphique…</p>
+      </div>
+      <div class="gh-tip" id="ghTip" role="tooltip" hidden></div>
+    </div>
     <p class="muted" id="repoStatus">Chargement…</p>
     <div class="grid3" id="repos"></div>
   </section>

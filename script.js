@@ -90,6 +90,66 @@ const loadRepos = async () => {
 };
 loadRepos();
 
+// Graphique de contributions GitHub (Fetch API), même présentation que sur GitHub
+const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+const MONTHS_SHORT = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const ordinal = n => n + ((n % 100 >= 11 && n % 100 <= 13) ? 'th' : ({ 1: 'st', 2: 'nd', 3: 'rd' }[n % 10] || 'th'));
+const tipText = d => {
+  const dt = new Date(d.date + 'T00:00:00');
+  const when = `${MONTHS[dt.getMonth()]} ${ordinal(dt.getDate())}`;
+  return d.count === 0 ? `No contributions on ${when}.` : `${d.count} contribution${d.count > 1 ? 's' : ''} on ${when}.`;
+};
+
+const loadGraph = async () => {
+  const status = $('#graphStatus');
+  try {
+    const res = await fetch(`https://github-contributions-api.jogruber.de/v4/${CONFIG.githubUser}?y=last`);
+    if (!res.ok) throw new Error(res.status);
+    const days = (await res.json()).contributions;
+    const pad = new Date(days[0].date + 'T00:00:00').getDay(); // la 1re colonne commence le dimanche
+    const cells = Array.from({ length: pad }, () => '<i style="visibility:hidden"></i>');
+    days.forEach((d, k) => cells.push(`<i class="l${d.level}" data-k="${k}"></i>`));
+    $('#graph').innerHTML = cells.join('');
+
+    // Mois : une étiquette à chaque changement de mois, espacée d'au moins 3 semaines
+    const weeks = Math.ceil((days.length + pad) / 7);
+    let last = -1, lastCol = -10, labels = '';
+    for (let w = 0; w < weeks; w++) {
+      const d = days[Math.max(0, w * 7 - pad)];
+      const m = new Date(d.date + 'T00:00:00').getMonth();
+      if (m !== last && w - lastCol >= 3) { labels += `<span style="grid-column:${w + 1}">${MONTHS_SHORT[m]}</span>`; lastCol = w; }
+      last = m;
+    }
+    $('#months').innerHTML = labels;
+    $('#months').style.gridTemplateColumns = `repeat(${weeks},12px)`;
+
+    $('#graphTotal').textContent = `${days.reduce((s, d) => s + d.count, 0)} contribution(s) sur la dernière année`;
+    status.textContent = '';
+    const wrap = $('#graphWrap');
+    wrap.scrollLeft = wrap.scrollWidth; // comme GitHub : on voit les semaines récentes
+
+    // Info-bulle
+    const tip = $('#ghTip');
+    const show = e => {
+      const c = e.target.closest('i[data-k]');
+      if (!c) { tip.hidden = true; return; }
+      const r = c.getBoundingClientRect();
+      tip.textContent = tipText(days[c.dataset.k]);
+      tip.style.left = `${r.left + r.width / 2}px`;
+      tip.style.top = `${r.top - 8}px`;
+      tip.hidden = false;
+    };
+    const g = $('#graph');
+    g.addEventListener('mouseover', show);
+    g.addEventListener('click', show);
+    g.addEventListener('mouseleave', () => { tip.hidden = true; });
+    wrap.addEventListener('scroll', () => { tip.hidden = true; });
+  } catch {
+    status.innerHTML = `Graphique indisponible. Voir <a href="https://github.com/${CONFIG.githubUser}" target="_blank" rel="noopener">mon profil GitHub</a>.`;
+  }
+};
+loadGraph();
+
 // Formulaire : validation puis ouverture du client mail
 const form = $('#contactForm');
 const rules = {
